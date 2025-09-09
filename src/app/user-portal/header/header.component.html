@@ -1,0 +1,75 @@
+<header class="main-header">
+  <mat-toolbar class="toolbar">
+    <div class="container header-container">
+      <!-- Logo/Brand -->
+      <a routerLink="/user/home" class="navbar-brand">
+        <img src="../../../assets/images/imgi_1_FES-logo-500.png" alt="Logo" height="70"/>
+      </a>
+
+      <!-- Spacer -->
+      <span class="spacer"></span>
+
+      <!-- Desktop navigation -->
+      <nav class="desktop-nav">
+        <a mat-button class="nav-link">Products</a>
+        <a mat-button class="nav-link">Solutions</a>
+        <a mat-button class="nav-link">Company</a>
+        <a mat-button class="nav-link">Let's Talk</a>
+        <a mat-button class="nav-link">Support</a>
+      </nav>
+
+      <!-- Right side actions -->
+      <div class="header-actions">
+        <button mat-icon-button class="search-btn" aria-label="Search">
+          <mat-icon>search</mat-icon>
+        </button>
+
+        <button mat-stroked-button class="login-btn">
+          Login/Signup
+        </button>
+
+        <mat-menu #languageMenu="matMenu" class="language-menu">
+          <button mat-menu-item>English</button>
+          <button mat-menu-item>العربية</button>
+        </mat-menu>
+        
+        <button mat-button [matMenuTriggerFor]="languageMenu" class="language-btn">
+          Global (English) <mat-icon>arrow_drop_down</mat-icon>
+        </button>
+      </div>
+
+      <!-- Mobile menu button -->
+      <button mat-icon-button class="mobile-menu-btn" (click)="toggleMobileMenu()">
+        <mat-icon>menu</mat-icon>
+      </button>
+    </div>
+  </mat-toolbar>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" [class.show]="mobileMenuOpen">
+    <a mat-button class="mobile-nav-link">Products</a>
+    <a mat-button class="mobile-nav-link">Solutions</a>
+    <a mat-button class="mobile-nav-link">Company</a>
+    <a mat-button class="mobile-nav-link">Let's Talk</a>
+    <a mat-button class="mobile-nav-link">Support</a>
+    
+    <div class="mobile-actions">
+      <button mat-icon-button class="search-btn" aria-label="Search">
+        <mat-icon>search</mat-icon>
+      </button>
+
+      <button mat-stroked-button class="login-btn">
+        Login/Signup
+      </button>
+
+      <mat-menu #languageMenuMobile="matMenu" class="language-menu">
+        <button mat-menu-item>English</button>
+        <button mat-menu-item>العربية</button>
+      </mat-menu>
+      
+      <button mat-button [matMenuTriggerFor]="languageMenuMobile" class="language-btn">
+        Global (English) <mat-icon>arrow_drop_down</mat-icon>
+      </button>
+    </div>
+  </div>
+</header>

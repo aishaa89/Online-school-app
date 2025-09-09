@@ -1,0 +1,158 @@
+.main-header {
+  position: relative;
+  top: 40px;
+  z-index: 1000;
+
+  .toolbar {
+    background: rgba(255, 255, 255, 0);
+    padding: 0;
+    min-height: 70px;
+
+    .header-container {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      padding: 0 32px;
+    }
+  }
+
+  .navbar-brand img {
+    height: 70px;
+    transition: height 0.3s ease;
+  }
+
+  .spacer {
+    flex: 1 1 auto;
+  }
+
+  /* Desktop nav */
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .nav-link {
+      color: white;
+      font-weight: 500;
+      font-size: 1rem;
+      padding: 6px 12px;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        color: #f0f5ff;
+        transform: translateY(-1px);
+      }
+    }
+  }
+
+  /* Right side actions */
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .search-btn {
+      color: white;
+      margin-left: 20px;
+    }
+
+    .login-btn {
+      background-color: white;
+      color: #81A3F1;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background-color: #f0f5ff;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+    }
+
+    .language-btn {
+      background-color: white;
+      color: #81A3F1;
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background-color: #f0f5ff;
+      }
+
+      mat-icon {
+        font-size: 18px;
+        margin-left: 4px;
+      }
+    }
+  }
+
+  /* Mobile menu button */
+  .mobile-menu-btn {
+    display: none;
+    color: #666;
+  }
+
+  /* Mobile menu (dropdown with smooth slide) */
+  .mobile-menu {
+    background: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: max-height 0.4s ease, opacity 0.4s ease, transform 0.3s ease;
+
+    &.show {
+      max-height: 600px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mobile-nav-link {
+      display: block;
+      width: 100%;
+      padding: 14px 20px;
+      color: #333;
+      font-weight: 500;
+      border-bottom: 1px solid #eee;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background-color: rgba(47, 99, 214, 0.08);
+        color: #2f63d6;
+        padding-left: 24px;
+      }
+    }
+
+    .mobile-actions {
+      padding: 14px 20px;
+
+      .language-btn,
+      .login-btn {
+        width: 100%;
+        margin-top: 12px;
+      }
+    }
+  }
+}
+
+/* 📱 Responsive rules */
+@media (max-width: 768px) {
+  .desktop-nav,
+  .header-actions {
+    display: none !important; /* hide everything except logo + menu */
+  }
+
+  .mobile-menu-btn {
+    display: block !important;
+  }
+
+  .main-header .navbar-brand img {
+    height: 50px; /* shrink logo on mobile */
+  }
+}

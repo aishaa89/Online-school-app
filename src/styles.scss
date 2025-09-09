@@ -2,3 +2,14 @@
 
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+// Custom theme overrides
+.mat-primary {
+  --mat-primary: #2f63d6;
+  --mat-on-primary: #ffffff;
+}
+
+.mat-accent {
+  --mat-accent: #ffffff;
+  --mat-on-accent: #2f63d6;
+}
