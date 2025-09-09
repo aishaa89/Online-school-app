@@ -11,6 +11,8 @@ export function tokenGetter() {
   return localStorage.getItem('jwt_token');
 }
 
+
+
 @NgModule({
   declarations: [
     AppComponent
