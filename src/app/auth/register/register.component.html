@@ -1,1 +1,59 @@
-<p>register works!</p>
+<section class="container register my-5  w-50  mx-auto shadow-sm p-4 bg-light">
+  <h1 class="text-center fw-bold">Register To School</h1>
+    
+  <form class="my-5 mx-5 py-4"  [formGroup]="Registerform" (ngSubmit)="submitRegister()">
+   
+
+<mat-form-field appearance="fill" >
+        <mat-label>Username</mat-label>
+        <input matInput formControlName="username" required >
+        <mat-error *ngIf="Registerform.get('username')?.hasError('required') && Registerform.get('username')?.touched">
+          Username is required.
+        </mat-error>
+      </mat-form-field>
+
+    
+    <mat-form-field appearance="fill">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" type="email" required>
+        <mat-error *ngIf="Registerform.get('email')?.hasError('required') && Registerform.get('email')?.touched">
+          Email is required.
+        </mat-error>
+        <mat-error *ngIf="Registerform.get('email')?.hasError('email') && Registerform.get('email')?.touched">
+          Invalid email format.
+        </mat-error>
+      </mat-form-field>
+
+
+    <mat-form-field appearance="fill">
+        <mat-label>Password</mat-label>
+        <input matInput formControlName="password" type="password" required>
+        <mat-error *ngIf="Registerform.get('password')?.hasError('required') && Registerform.get('password')?.touched">
+          Password is required.
+        </mat-error>
+        <mat-error *ngIf="Registerform.get('password')?.hasError('minlength') && Registerform.get('password')?.touched">
+          Password must be at least 6 characters.
+        </mat-error>
+      </mat-form-field>
+
+
+
+
+      <mat-form-field appearance="fill">
+        <mat-label>Confirm Password</mat-label>
+        <input matInput formControlName="confirmPassword" type="password" required>
+        <mat-error *ngIf="Registerform.get('confirmPassword')?.hasError('required') && Registerform.get('confirmPassword')?.touched">
+          Confirm Password is required.
+        </mat-error>
+        <mat-error *ngIf="Registerform.get('confirmPassword')?.touched && Registerform.hasError('mismatch')">
+          Passwords do not match.
+        </mat-error>
+      </mat-form-field>
+  
+
+  <button type="submit" class="btn btn-primary  bg-main text-white d-block mx-auto mt-4" >Sign UP</button>
+  <a href="auth/login" class="text-white text-decoration-none fs-5">Sign in</a>
+</form>
+</section>
+
+<mat-error *ngIf="!errorMessage">{{errorMessage}}</mat-error>

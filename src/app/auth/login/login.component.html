@@ -1,1 +1,43 @@
-<p>login works!</p>
+<section class="container Login my-5  w-50  mx-auto shadow-sm p-4 bg-light">
+  <h1 class="text-center fw-bold">Login To School</h1>
+    
+  <form class="my-5 mx-5 py-4"  [formGroup]="loginform" (ngSubmit)="onsubmit()">
+   
+
+    <mat-form-field appearance="fill">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" type="email" required>
+        <mat-error *ngIf="loginform.get('email')?.hasError('required') && loginform.get('email')?.touched">
+          Email is required.
+        </mat-error>
+        <mat-error *ngIf="loginform.get('email')?.hasError('email') && loginform.get('email')?.touched">
+          Invalid email format.
+        </mat-error>
+      </mat-form-field>
+
+
+    <mat-form-field appearance="fill">
+        <mat-label>Password</mat-label>
+        <input matInput formControlName="password" type="password" required>
+        <mat-error *ngIf="loginform.get('password')?.hasError('required') && loginform.get('password')?.touched">
+          Password is required.
+        </mat-error>
+        <mat-error *ngIf="loginform.get('password')?.hasError('minlength') && loginform.get('password')?.touched">
+          Password must be at least 6 characters.
+        </mat-error>
+      </mat-form-field>
+
+
+
+
+     <!-- class="btn btn-primary  bg-main text-white d-block mx-auto mt-4" -->
+  
+
+  <button mat-raised-button color="primary"  type="submit" >Sign in</button>
+  <button mat-raised-button  class="btn d-block mx-auto mt-4" (click)="GotoSignUp()">Create New Account</button>
+</form>
+
+
+<mat-error class="text-center bg-danger" *ngIf="errorMessage">*This email or password Invalid</mat-error>
+</section>
+
