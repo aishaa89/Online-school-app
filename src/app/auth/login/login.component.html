@@ -1,12 +1,12 @@
-<section class="container Login my-5  w-50  mx-auto shadow-sm p-4 bg-light">
+<section class="container Login my-5  w-50  mx-auto shadow-sm p-4  bg-light">
   <h1 class="text-center fw-bold">Login To School</h1>
     
-  <form class="my-5 mx-5 py-4"  [formGroup]="loginform" (ngSubmit)="onsubmit()">
+  <form class="my-5 py-4 w-100 mx-auto"  [formGroup]="loginform" (ngSubmit)="onsubmit()">
    
 
     <mat-form-field appearance="fill">
         <mat-label>Email</mat-label>
-        <input matInput formControlName="email" type="email" required>
+        <input matInput formControlName="email"  type="email" required>
         <mat-error *ngIf="loginform.get('email')?.hasError('required') && loginform.get('email')?.touched">
           Email is required.
         </mat-error>
@@ -18,7 +18,7 @@
 
     <mat-form-field appearance="fill">
         <mat-label>Password</mat-label>
-        <input matInput formControlName="password" type="password" required>
+        <input matInput formControlName="password"  type="password" required>
         <mat-error *ngIf="loginform.get('password')?.hasError('required') && loginform.get('password')?.touched">
           Password is required.
         </mat-error>

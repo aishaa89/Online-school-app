@@ -7,3 +7,8 @@
 mat-form-field {
     width: 100%;
 }
+@media (max-width:768px) {
+   input{
+    width: 100% !important;
+   }
+}

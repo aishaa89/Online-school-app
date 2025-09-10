@@ -4,3 +4,9 @@ mat-form-field{
 .register{
     background-color: rgb(123, 123, 150) !important;
 }
+
+@media (max-width:768px) {
+   input{
+    width: 100% !important;
+   }
+}

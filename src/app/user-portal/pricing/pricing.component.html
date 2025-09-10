@@ -1,0 +1,42 @@
+<section class="w-75 mx-auto text-white p-4 mt-4">
+    <h2 class="fw-bold m-4 text-center">Your Courses Shop</h2>
+
+<div class="d-flex justify-content-between align-items-center text-center  mt-4 mb-3">
+    <mat-form-field appearance="outline">
+    <mat-label>Choose Currency</mat-label>
+    <mat-select [(ngModel)]="selectedCurrency" (selectionChange)="onCurrencyChange()">
+      <mat-option *ngFor="let c of currencies" [value]="c">
+        {{ c }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+
+    <h3 class="text-dark">
+    Total:
+    {{ totalPrice | currency:selectedCurrency:'symbol':'1.2-2' }}
+  </h3>
+
+</div>
+  <div class="row shadow-sm mt-3 p-4 bg-light text-black " *ngFor="let courseitem of courses">
+    
+    <div class="col-md-10">
+      <div class="d-flex justify-content-between mt-4" >
+        <div>
+            <h2 class="fw-bold">{{courseitem.name}}</h2>
+            <span class="d-block mt-3 mb-3 fw-bold text-main">{{courseitem.basePrice | currency:courseitem.baseCurrency:'symbol':'1.2-2' }}</span>
+         <!-- <span *ngIf="courseitem.convertedPrice">Converted: {{ courseitem.convertedPrice | number:'1.2-2' }} {{ selectedCurrency }}</span> -->
+
+            <span class="text-danger cursor-pointer" >Remove Course <i class="fa fa-trash"></i></span>
+        </div>
+        
+
+      </div>
+    </div>
+</div> 
+
+ <button class="btn btn-outline-danger mx-auto d-block  mt-3" >Clear Courses</button> 
+
+
+</section>
+
