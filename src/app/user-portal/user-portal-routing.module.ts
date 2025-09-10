@@ -4,6 +4,8 @@ import { UserPortalComponent } from './user-portal/user-portal.component';
 import { PackagesComponent } from './packages/packages.component';
 import { HomeComponent } from './home/home.component';
 import { authGuard } from '../Guards/auth.guard';
+import { CoursesComponent } from './courses/courses.component';
+import { CourseDetailsComponent } from './course-details/course-details.component';
 
 const routes: Routes = [
   {  
@@ -13,6 +15,8 @@ const routes: Routes = [
       { path: '', redirectTo: 'home', pathMatch: 'full' },
       { path: 'home', component: HomeComponent },
       { path: 'packages', component: PackagesComponent },
+      { path: 'courses', component: CoursesComponent },
+      { path: 'course-details/:id', component: CourseDetailsComponent }
     ]
   }
 ];

@@ -1,0 +1,235 @@
+<div class="course-details-container">
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading">
+    <div class="spinner"></div>
+    <p>Loading course details...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="errorMessage && !isLoading" class="error-message">
+    <div class="error-icon">
+      <i class="fas fa-exclamation-triangle"></i>
+    </div>
+    <p>{{ errorMessage }}</p>
+    <button class="btn-retry" (click)="loadCourseDetails()">Retry</button>
+    <button class="btn-back" (click)="goBack()">Back to Courses</button>
+  </div>
+
+  <!-- Course Details -->
+  <div *ngIf="!isLoading && !errorMessage && course" class="course-details">
+    <button class="btn-back" (click)="goBack()">
+      <i class="fas fa-arrow-left"></i> Back to Courses
+    </button>
+
+    <div class="course-header">
+      <div class="course-hero">
+        <img [src]="course.imageUrl" [alt]="course.name">
+        
+        <div class="course-info">
+          <div class="badges-container">
+            <span class="category-badge">{{course.category}}</span>
+            <span class="course-level {{course.level.toLowerCase()}}">{{course.level}}</span>
+          </div>
+          
+          <h1>{{course.name}}</h1>
+          <p class="course-description">{{course.description}}</p>
+          
+          <div class="course-stats">
+            <div class="stat">
+              <i class="fas fa-clock"></i>
+              <span>{{getTotalDuration()}} hours total</span>
+            </div>
+            <div class="stat">
+              <i class="fas fa-user"></i>
+              <span>{{course.instructor}}</span>
+            </div>
+            <div class="stat">
+              <i class="fas fa-file-alt"></i>
+              <span>{{getMaterialsCount()}} materials</span>
+            </div>
+            <div class="stat price">
+              <i class="fas fa-dollar-sign"></i>
+              <span>${{course.price}}</span>
+            </div>
+          </div>
+
+          <!-- Progress Section -->
+          <div *ngIf="sortedMaterials.length > 0" class="progress-container">
+            <div class="progress-info">
+              <span>Course Progress</span>
+              <span>{{getProgressPercentage() | number:'1.0-0'}}% Complete</span>
+            </div>
+            <div class="progress">
+              <div class="progress-bar {{getProgressColor()}}" 
+                   [style.width.%]="getProgressPercentage()">
+              </div>
+            </div>
+            <div class="progress-stats">
+              {{getCompletedCount()}} of {{sortedMaterials.length}} materials completed
+            </div>
+          </div>
+
+          <!-- Buy Button -->
+          <div class="course-actions">
+            <button class="btn-buy" (click)="buyCourse()">
+              <i class="fas fa-shopping-cart"></i> Buy Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-content">
+      <div class="content-header">
+        <h2>Course Content</h2>
+        <div class="content-stats">
+          <span class="materials-count">{{sortedMaterials.length}} modules • {{getTotalDuration()}} hours total</span>
+          <span class="completion-rate">{{getProgressPercentage() | number:'1.0-0'}}% complete</span>
+        </div>
+      </div>
+      
+      <!-- Materials by Type Sections -->
+      <div class="materials-sections">
+        <!-- Videos Section -->
+        <div *ngIf="getMaterialsByType('video').length > 0" class="material-section">
+          <h3 class="section-title">
+            <i class="fas fa-video section-icon"></i>
+            Video Lectures
+            <span class="section-count">({{getMaterialsByType('video').length}} videos)</span>
+          </h3>
+          <div class="materials-list">
+            <div *ngFor="let material of getMaterialsByType('video'); let i = index" 
+                 class="material-item" [class.completed]="material.completed">
+              <div class="material-number">{{i + 1}}</div>
+              <div class="material-icon">
+                <i [class]="getMaterialIcon(material.type)"></i>
+              </div>
+              <div class="material-details">
+                <h4>{{material.title}}</h4>
+                <div class="material-meta">
+                  <span class="material-duration">{{material.duration}} min</span>
+                  <span class="material-type">{{material.type | titlecase}}</span>
+                </div>
+              </div>
+              <div class="material-status">
+                <span *ngIf="material.completed" class="completed-badge">
+                  <i class="fas fa-check"></i> Watched
+                </span>
+                <button *ngIf="!material.completed" class="btn-play">
+                  <i class="fas fa-play"></i> Play
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Documents Section -->
+        <div *ngIf="getMaterialsByType('document').length > 0" class="material-section">
+          <h3 class="section-title">
+            <i class="fas fa-file-alt section-icon"></i>
+            Reading Materials
+            <span class="section-count">({{getMaterialsByType('document').length}} documents)</span>
+          </h3>
+          <div class="materials-list">
+            <div *ngFor="let material of getMaterialsByType('document'); let i = index" 
+                 class="material-item" [class.completed]="material.completed">
+              <div class="material-number">{{i + 1}}</div>
+              <div class="material-icon">
+                <i [class]="getMaterialIcon(material.type)"></i>
+              </div>
+              <div class="material-details">
+                <h4>{{material.title}}</h4>
+                <div class="material-meta">
+                  <span class="material-pages">{{material.pages}} pages</span>
+                  <span class="material-type">{{material.type | titlecase}}</span>
+                </div>
+              </div>
+              <div class="material-status">
+                <span *ngIf="material.completed" class="completed-badge">
+                  <i class="fas fa-check"></i> Read
+                </span>
+                <button *ngIf="!material.completed" class="btn-read">
+                  <i class="fas fa-book-open"></i> Read
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quizzes Section -->
+        <div *ngIf="getMaterialsByType('quiz').length > 0" class="material-section">
+          <h3 class="section-title">
+            <i class="fas fa-question-circle section-icon"></i>
+            Quizzes & Assessments
+            <span class="section-count">({{getMaterialsByType('quiz').length}} quizzes)</span>
+          </h3>
+          <div class="materials-list">
+            <div *ngFor="let material of getMaterialsByType('quiz'); let i = index" 
+                 class="material-item" [class.completed]="material.completed">
+              <div class="material-number">{{i + 1}}</div>
+              <div class="material-icon">
+                <i [class]="getMaterialIcon(material.type)"></i>
+              </div>
+              <div class="material-details">
+                <h4>{{material.title}}</h4>
+                <div class="material-meta">
+                  <span class="material-questions">{{material.questions}} questions</span>
+                  <span class="material-type">{{material.type | titlecase}}</span>
+                </div>
+              </div>
+              <div class="material-status">
+                <span *ngIf="material.completed" class="completed-badge">
+                  <i class="fas fa-check"></i> Completed
+                </span>
+                <button *ngIf="!material.completed" class="btn-start-quiz">
+                  <i class="fas fa-play"></i> Start Quiz
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Assignments Section -->
+        <div *ngIf="getMaterialsByType('assignment').length > 0" class="material-section">
+          <h3 class="section-title">
+            <i class="fas fa-tasks section-icon"></i>
+            Assignments & Projects
+            <span class="section-count">({{getMaterialsByType('assignment').length}} assignments)</span>
+          </h3>
+          <div class="materials-list">
+            <div *ngFor="let material of getMaterialsByType('assignment'); let i = index" 
+                 class="material-item" [class.completed]="material.completed">
+              <div class="material-number">{{i + 1}}</div>
+              <div class="material-icon">
+                <i [class]="getMaterialIcon(material.type)"></i>
+              </div>
+              <div class="material-details">
+                <h4>{{material.title}}</h4>
+                <div class="material-meta">
+                  <span class="material-type">{{material.type | titlecase}}</span>
+                  <span class="material-deadline">Due: {{getAssignmentDeadline(i)}}</span>
+                </div>
+              </div>
+              <div class="material-status">
+                <span *ngIf="material.completed" class="completed-badge">
+                  <i class="fas fa-check"></i> Submitted
+                </span>
+                <button *ngIf="!material.completed" class="btn-start-assignment">
+                  <i class="fas fa-pencil-alt"></i> Start Assignment
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Buy Button for mobile -->
+  <div *ngIf="!isLoading && !errorMessage && course" class="floating-buy-btn">
+    <button class="btn-buy-floating" (click)="buyCourse()">
+      <i class="fas fa-shopping-cart"></i>
+      <span>Buy - ${{course.price}}</span>
+    </button>
+  </div>
+</div>

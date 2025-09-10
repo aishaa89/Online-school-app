@@ -16,6 +16,9 @@ import { MatCardModule } from '@angular/material/card';
 import { MatListModule } from '@angular/material/list';
 import { MatDividerModule } from '@angular/material/divider';
 import { FooterComponent } from './footer/footer.component';
+import { CoursesComponent } from './courses/courses.component';
+import { TruncatePipe } from '../pipes/truncate.pipe';
+import { CourseDetailsComponent } from './course-details/course-details.component';
 
 @NgModule({
   declarations: [
@@ -23,7 +26,10 @@ import { FooterComponent } from './footer/footer.component';
     PackagesComponent,
     UserPortalComponent,
     HeaderComponent,
-    FooterComponent
+    FooterComponent,
+    CoursesComponent,
+    TruncatePipe,
+    CourseDetailsComponent
   ],
   imports: [
     CommonModule,

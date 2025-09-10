@@ -1,0 +1,79 @@
+import { Injectable } from '@angular/core';
+import { catchError, Observable, throwError, map, forkJoin } from 'rxjs';
+import { Course, CourseDetail, CourseMaterial } from '../models/data-model';
+import { BaseService } from './base.service';
+import { environment } from '../../environments/environment';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class CoursesService extends BaseService {
+  protected override apiUrl = `${environment.apiBaseUrl}`;
+
+  getCourses(): Observable<Course[]> {
+    return this.get<Course[]>(`/courses`).pipe(
+      catchError(error => {
+        console.error('Error fetching courses:', error);
+        return throwError(() => new Error('Failed to fetch courses'));
+      })
+    );
+  }
+
+  getCourseById(id: number): Observable<CourseDetail> {
+    return forkJoin({
+      courses: this.get<Course[]>(`/courses`),
+      courseDetails: this.get<any[]>(`/courseDetails`)
+    }).pipe(
+      map(({ courses, courseDetails }) => {
+        const course = courses.find(c => c.id === id);
+        if (!course) {
+          throw new Error(`Course with id ${id} not found`);
+        }
+
+        const courseDetail = courseDetails.find(cd => cd.courseId === id);
+        const materials = courseDetail?.materials || [];
+
+        return {
+          ...course,
+          materials: materials.sort((a: CourseMaterial, b: CourseMaterial) => a.id - b.id)
+        } as CourseDetail;
+      }),
+      catchError(error => {
+        console.error('Error fetching course details:', error);
+        return throwError(() => new Error('Failed to fetch course details'));
+      })
+    );
+  }
+
+  getCourseByIdSimple(id: number): Observable<CourseDetail> {
+    return this.get<Course[]>(`/courses`).pipe(
+      map(courses => {
+        const course = courses.find(c => c.id === id);
+        if (!course) {
+          throw new Error(`Course with id ${id} not found`);
+        }
+        
+        return {
+          ...course,
+          materials: []
+        } as CourseDetail;
+      }),
+      catchError(error => {
+        console.error('Error fetching course:', error);
+        return throwError(() => new Error('Failed to fetch course'));
+      })
+    );
+  }
+
+  createCourse(course: Course): Observable<Course> {
+    return this.post<Course>(`/courses`, course);
+  }
+
+  updateCourse(id: number, course: Course): Observable<Course> {
+    return this.put<Course>(`/courses/${id}`, course);
+  }
+
+  deleteCourse(id: number): Observable<any> {
+    return this.delete<any>(`/courses/${id}`);
+  }
+}
