@@ -20,6 +20,9 @@ import { PricingComponent } from './pricing/pricing.component';
 import { FormsModule } from '@angular/forms';
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { CoursesComponent } from './courses/courses.component';
+import { TruncatePipe } from '../pipes/truncate.pipe';
+import { CourseDetailsComponent } from './course-details/course-details.component';
 
 @NgModule({
   declarations: [
@@ -28,7 +31,10 @@ import { MatFormFieldModule } from '@angular/material/form-field';
     UserPortalComponent,
     HeaderComponent,
     FooterComponent,
-    PricingComponent
+    PricingComponent,
+    CoursesComponent,
+    TruncatePipe,
+    CourseDetailsComponent
   ],
   imports: [
     CommonModule,

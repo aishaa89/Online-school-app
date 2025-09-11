@@ -1,0 +1,321 @@
+{
+  "courses": [
+    {
+      "id": 1,
+      "name": "Introduction to Mathematics",
+      "hours": 40,
+      "description": "Learn fundamental mathematical concepts including algebra, geometry, and basic calculus.",
+      "instructor": "Dr. Sarah Johnson",
+      "imageUrl": "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+      "progress": 65,
+      "category": "Mathematics",
+      "level": "Beginner",
+      "price": 49.99
+    },
+    {
+      "id": 2,
+      "name": "English Literature",
+      "hours": 30,
+      "description": "Explore classic and contemporary English literature from Shakespeare to modern authors.",
+      "instructor": "Prof. Michael Brown",
+      "imageUrl": "https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+      "progress": 20,
+      "category": "Literature",
+      "level": "Intermediate",
+      "price": 39.99
+    },
+    {
+      "id": 3,
+      "name": "Computer Science Fundamentals",
+      "hours": 60,
+      "description": "Introduction to programming, algorithms, and data structures for beginners.",
+      "instructor": "Dr. Lisa Chen",
+      "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+      "progress": 0,
+      "category": "Computer Science",
+      "level": "Beginner",
+      "price": 69.99
+    },
+    {
+      "id": 4,
+      "name": "Advanced Physics",
+      "hours": 50,
+      "description": "Dive deep into quantum mechanics, relativity, and modern physics concepts.",
+      "instructor": "Dr. Robert Williams",
+      "imageUrl": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+      "progress": 0,
+      "category": "Science",
+      "level": "Advanced",
+      "price": 89.99
+    }
+  ],
+
+  
+  "courseDetails": [
+    {
+      "courseId": 1,
+      "materials": [
+        {
+          "id": 1,
+          "title": "Algebra Basics - Introduction",
+          "type": "video",
+          "duration": 25,
+          "completed": false
+        },
+        {
+          "id": 2,
+          "title": "Algebra Practice Problems",
+          "type": "document",
+          "pages": 15,
+          "completed": false
+        },
+        {
+          "id": 3,
+          "title": "Geometry Fundamentals",
+          "type": "video",
+          "duration": 30,
+          "completed": false
+        },
+        {
+          "id": 4,
+          "title": "Geometry Worksheets",
+          "type": "document",
+          "pages": 20,
+          "completed": false
+        },
+        {
+          "id": 5,
+          "title": "Basic Calculus Concepts",
+          "type": "video",
+          "duration": 35,
+          "completed": false
+        },
+        {
+          "id": 6,
+          "title": "Calculus Assignment 1",
+          "type": "assignment",
+          "completed": false
+        },
+        {
+          "id": 7,
+          "title": "Algebra Quiz",
+          "type": "quiz",
+          "questions": 10,
+          "completed": false
+        },
+        {
+          "id": 8,
+          "title": "Geometry Quiz",
+          "type": "quiz",
+          "questions": 12,
+          "completed": false
+        },
+        {
+          "id": 9,
+          "title": "Final Mathematics Exam",
+          "type": "quiz",
+          "questions": 20,
+          "completed": false
+        }
+      ]
+    },
+    {
+      "courseId": 2,
+      "materials": [
+        {
+          "id": 1,
+          "title": "Shakespeare's Sonnets Analysis",
+          "type": "document",
+          "pages": 12,
+          "completed": false
+        },
+        {
+          "id": 2,
+          "title": "Shakespeare's Plays Overview",
+          "type": "video",
+          "duration": 45,
+          "completed": false
+        },
+        {
+          "id": 3,
+          "title": "Modern Poetry Reading",
+          "type": "document",
+          "pages": 8,
+          "completed": false
+        },
+        {
+          "id": 4,
+          "title": "Literary Analysis Techniques",
+          "type": "video",
+          "duration": 28,
+          "completed": false
+        },
+        {
+          "id": 5,
+          "title": "Modern Literature Assignment",
+          "type": "assignment",
+          "completed": false
+        },
+        {
+          "id": 6,
+          "title": "Classic Literature Quiz",
+          "type": "quiz",
+          "questions": 15,
+          "completed": false
+        },
+        {
+          "id": 7,
+          "title": "Modern Literature Quiz",
+          "type": "quiz",
+          "questions": 10,
+          "completed": false
+        },
+        {
+          "id": 8,
+          "title": "Final Essay Assignment",
+          "type": "assignment",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "courseId": 3,
+      "materials": [
+        {
+          "id": 1,
+          "title": "What is Programming? - Introduction",
+          "type": "video",
+          "duration": 20,
+          "completed": false
+        },
+        {
+          "id": 2,
+          "title": "Programming Basics Guide",
+          "type": "document",
+          "pages": 18,
+          "completed": false
+        },
+        {
+          "id": 3,
+          "title": "Basic Algorithms Explained",
+          "type": "video",
+          "duration": 35,
+          "completed": false
+        },
+        {
+          "id": 4,
+          "title": "Algorithm Practice Problems",
+          "type": "document",
+          "pages": 22,
+          "completed": false
+        },
+        {
+          "id": 5,
+          "title": "Data Structures Overview",
+          "type": "video",
+          "duration": 40,
+          "completed": false
+        },
+        {
+          "id": 6,
+          "title": "Data Structures Assignment",
+          "type": "assignment",
+          "completed": false
+        },
+        {
+          "id": 7,
+          "title": "Programming Fundamentals Quiz",
+          "type": "quiz",
+          "questions": 15,
+          "completed": false
+        },
+        {
+          "id": 8,
+          "title": "Algorithms Quiz",
+          "type": "quiz",
+          "questions": 12,
+          "completed": false
+        },
+        {
+          "id": 9,
+          "title": "Final Programming Project",
+          "type": "assignment",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "courseId": 4,
+      "materials": [
+        {
+          "id": 1,
+          "title": "Quantum Theory Introduction",
+          "type": "video",
+          "duration": 35,
+          "completed": false
+        },
+        {
+          "id": 2,
+          "title": "Quantum Mechanics Principles",
+          "type": "document",
+          "pages": 25,
+          "completed": false
+        },
+        {
+          "id": 3,
+          "title": "Relativity Concepts",
+          "type": "video",
+          "duration": 42,
+          "completed": false
+        },
+        {
+          "id": 4,
+          "title": "Relativity Theory Guide",
+          "type": "document",
+          "pages": 30,
+          "completed": false
+        },
+        {
+          "id": 5,
+          "title": "Modern Physics Applications",
+          "type": "video",
+          "duration": 38,
+          "completed": false
+        },
+        {
+          "id": 6,
+          "title": "Quantum Physics Assignment",
+          "type": "assignment",
+          "completed": false
+        },
+        {
+          "id": 7,
+          "title": "Relativity Quiz",
+          "type": "quiz",
+          "questions": 12,
+          "completed": false
+        },
+        {
+          "id": 8,
+          "title": "Modern Physics Quiz",
+          "type": "quiz",
+          "questions": 15,
+          "completed": false
+        },
+        {
+          "id": 9,
+          "title": "Advanced Physics Research Paper",
+          "type": "assignment",
+          "completed": false
+        },
+        {
+          "id": 10,
+          "title": "Final Physics Exam",
+          "type": "quiz",
+          "questions": 25,
+          "completed": false
+        }
+      ]
+    }
+  ]
+}
