@@ -14,7 +14,7 @@ export class CurrencyServiceService {
 
 
 
-    getRates(base: string): Observable<any> {
+ getRates(base: string): Observable<any> {
     return this._httpClient.get<any>(`${this.apiUrl}?base=${base}`);
   }
 
@@ -33,18 +33,18 @@ convertCourses(courses: any[], targetCurrency: string): Observable<any[]> {
         }));
       })
     );
-  // convert(amount: number, targetCurrency: string,baseCurrency: string): Observable<number> {
-  //   return this.getRates(baseCurrency).pipe(
-  //     map(data => {
-  //       const rate = data.rates[targetCurrency];
-  //       return amount * rate;
-  //     })
-  //   );
-  // }
-
-
-
-   
   }
+
+  convertTotal(total: number, from: string, to: string): Observable<number> {
+  return this.getRates(from).pipe(
+    map(data => {
+      const rate = data.rates[to];
+      return total * rate;
+    })
+  );
+}
+
+
+
 
 }

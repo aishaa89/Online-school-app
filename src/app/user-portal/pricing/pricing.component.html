@@ -16,6 +16,8 @@
     Total:
     {{ totalPrice | currency:selectedCurrency:'symbol':'1.2-2' }}
   </h3>
+   <button class="btn btn-outline-success mx-auto d-block  mt-3" (click)="checkout()" >CheckOut</button> 
+
 
 </div>
   <div class="row shadow-sm mt-3 p-4 bg-light text-black " *ngFor="let courseitem of courses">
@@ -27,7 +29,7 @@
             <span class="d-block mt-3 mb-3 fw-bold text-main">{{courseitem.basePrice | currency:courseitem.baseCurrency:'symbol':'1.2-2' }}</span>
          <!-- <span *ngIf="courseitem.convertedPrice">Converted: {{ courseitem.convertedPrice | number:'1.2-2' }} {{ selectedCurrency }}</span> -->
 
-            <span class="text-danger cursor-pointer" >Remove Course <i class="fa fa-trash"></i></span>
+            <span class="text-danger cursor-pointer" (click)="removeCourse(courseitem.id)" >Remove Course <i class="fa fa-trash"></i></span>
         </div>
         
 
@@ -35,7 +37,7 @@
     </div>
 </div> 
 
- <button class="btn btn-outline-danger mx-auto d-block  mt-3" >Clear Courses</button> 
+ <button class="btn btn-outline-danger mx-auto d-block  mt-3" (click)="clearCourses()" >Clear Courses</button> 
 
 
 </section>
