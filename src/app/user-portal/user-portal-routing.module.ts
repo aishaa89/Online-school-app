@@ -7,6 +7,7 @@ import { authGuard } from '../Guards/auth.guard';
 import { PricingComponent } from './pricing/pricing.component';
 import { CoursesComponent } from './courses/courses.component';
 import { CourseDetailsComponent } from './course-details/course-details.component';
+import { PaymentComponent } from './payment/payment.component';
 
 const routes: Routes = [
   {  
@@ -17,9 +18,9 @@ const routes: Routes = [
       { path: 'home', component: HomeComponent },
       { path: 'packages', component: PackagesComponent },
       { path: 'pricing', component: PricingComponent },
-
       { path: 'courses', component: CoursesComponent },
-      { path: 'course-details/:id', component: CourseDetailsComponent }
+      { path: 'course-details/:id', component: CourseDetailsComponent },
+      { path: 'payment', component: PaymentComponent }
     ]
   }
 ];
