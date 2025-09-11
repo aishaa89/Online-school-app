@@ -1,0 +1,16 @@
+<div class="packages-container">
+  <div class="package-card" *ngFor="let package of packages">
+    <h2>{{ package.name }}</h2>
+    <p>{{ package.description }}</p>
+    <h3>Price: ${{ package.price }}</h3>
+    <p>Duration: {{ package.duration }}</p>
+    <ul>
+      <li *ngFor="let feature of package.features">
+        ✔ {{ feature }}
+      </li>
+    </ul>
+    <button (click)="subscribe(package)" class="subscribe-btn">
+      Subscribe / Pay
+    </button>
+  </div>
+</div>

@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { PackageDetailsComponent } from './package-details/package-details.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'auth/login', pathMatch: 'full' },
@@ -14,6 +15,10 @@ const routes: Routes = [
   {
     path: 'admin',
     loadChildren: () => import('./admin-dashboard/admin-dashboard.module').then(m => m.AdminDashboardModule)
+  },
+  { 
+    path: 'packages/:id',
+   component: PackageDetailsComponent
   },
 ];
 
