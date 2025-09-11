@@ -1,0 +1,54 @@
+<div class="payment-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Pay School Fees</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <!-- Amount -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Amount</mat-label>
+        <input matInput type="number" [(ngModel)]="amount" (input)="calculateConversion()" />
+      </mat-form-field>
+
+      <!-- Currency -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Currency</mat-label>
+        <mat-select [(ngModel)]="currency" (selectionChange)="calculateConversion()">
+          <mat-option *ngFor="let curr of currencies" [value]="curr">
+            {{ curr }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- Show conversion -->
+      <div *ngIf="convertedAmount">
+        You will be charged: <b>{{ amount }} {{ currency }}</b><br />
+        School will receive: <b>{{ convertedAmount | number:'1.2-2' }} {{ schoolCurrency }}</b>
+      </div>
+
+      <!-- Card Number -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Card Number</mat-label>
+        <input matInput maxlength="16" [(ngModel)]="card.number" />
+      </mat-form-field>
+
+      <!-- Expiry + CVV -->
+      <div class="row">
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>Expiry (MM/YY)</mat-label>
+          <input matInput maxlength="5" [(ngModel)]="card.expiry" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>CVV</mat-label>
+          <input matInput maxlength="4" type="password" [(ngModel)]="card.cvv" />
+        </mat-form-field>
+      </div>
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <button mat-raised-button color="primary" (click)="payNow()">Pay Now</button>
+    </mat-card-actions>
+  </mat-card>
+</div>
