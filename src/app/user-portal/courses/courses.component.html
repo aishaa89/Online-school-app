@@ -22,22 +22,31 @@
         <div class="course-image">
           <img [src]="course.imageUrl" [alt]="course.name">
           <span class="course-level {{course.level.toLowerCase()}}">{{course.level}}</span>
+
         </div>
         <div class="course-content">
           <h3>{{course.name}}</h3>
+          <span *ngIf="course.isOnline" class="bg-danger rounded rounded-2 p-1"  >Online Course</span>
+
           <p class="course-description">{{course.description | truncate:100}}</p>
 
           <div class="course-meta">
             <span class="hours"><i class="fas fa-clock"></i> {{course.hours}} hours</span>
             <span class="instructor"><i class="fas fa-user"></i> {{course.instructor}}</span>
             <span class="price">${{course.price}}</span>
+
+              <p *ngIf="course.isOnline">Seats left: {{course.seats}}</p>
+
+           <button *ngIf="course.isOnline" class="btn-buy" [disabled]="course.seats === 0" (click)="reserve(course)">
+                 {{ course.seats === 0 ? 'Full' : 'Reserve Seat' }}
+               </button>
           </div>
 
           <div class="course-actions">
             <button class="btn-view-course" (click)="viewCourseDetails(course)">
               View Details
             </button>
-            <button class="btn-buy" (click)="buyCourse()">Buy Now</button>
+            <button class="btn-buy" (click)="buyCourse(course)">Buy Now</button>
           </div>
         </div>
       </div>

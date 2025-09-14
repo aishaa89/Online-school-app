@@ -10,7 +10,9 @@
       "progress": 65,
       "category": "Mathematics",
       "level": "Beginner",
-      "price": 49.99
+      "price": 49.99,
+      "isOnline": false
+
     },
     {
       "id": 2,
@@ -22,7 +24,9 @@
       "progress": 20,
       "category": "Literature",
       "level": "Intermediate",
-      "price": 39.99
+      "price": 39.99,
+      "isOnline": false
+
     },
     {
       "id": 3,
@@ -34,7 +38,9 @@
       "progress": 0,
       "category": "Computer Science",
       "level": "Beginner",
-      "price": 69.99
+      "price": 69.99,
+      "isOnline": false
+
     },
     {
       "id": 4,
@@ -46,8 +52,90 @@
       "progress": 0,
       "category": "Science",
       "level": "Advanced",
-      "price": 89.99
+      "price": 89.99,
+      "isOnline": false
+    },
+
+    {
+    "id": 5,
+    "name": "React Mastery Bootcamp",
+    "hours": 25,
+    "description": "Master React.js from basics to advanced concepts including hooks and context API.",
+    "instructor": "John Carter",
+    "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+    "progress": 0,
+    "category": "Programming",
+    "level": "Advanced",
+    "price": 150.00,
+    "isOnline": true,
+    "seats": 3,
+    "mentor": {
+      "name": "John Carter",
+      "bio": "Fullstack Developer specializing in React and Node.js with 7 years of experience.",
+      "image": "https://randomuser.me/api/portraits/men/32.jpg"
     }
+  },
+   {
+    "id": 6,
+    "name": "Advanced Physics",
+    "hours": 50,
+    "description": "Dive deep into quantum mechanics, relativity, and modern physics concepts.",
+    "instructor": "Dr. Robert Williams",
+    "imageUrl": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+    "progress": 0,
+    "category": "Science",
+    "level": "Advanced",
+    "price": 89.99,
+    "isOnline": true,
+    "seats": 4,
+    "mentor": {
+      "name": "Dr. Robert Williams",
+      "bio": "Professor of Physics with a focus on quantum mechanics and relativity.",
+      "image": "https://randomuser.me/api/portraits/men/85.jpg"
+    }
+  },
+   {
+    "id": 7,
+    "name": "Digital Marketing Fundamentals",
+    "hours": 12,
+    "description": "Learn SEO, social media marketing, and content strategies to grow your brand.",
+    "instructor": "David Johnson",
+    "imageUrl": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+    "progress": 0,
+    "category": "Business",
+    "level": "Intermediate",
+    "price": 75.00,
+    "isOnline": true,
+    "seats": 10,
+    "mentor": {
+      "name": "David Johnson",
+      "bio": "Digital marketing consultant and trainer, helping startups scale online.",
+      "image": "https://randomuser.me/api/portraits/men/51.jpg"
+    }
+  },
+
+    {
+    "id": 8,
+    "name": "Node.js Essentials",
+    "hours": 18,
+    "description": "Learn backend development with Node.js, Express, and MongoDB.",
+    "instructor": "Sophia Lee",
+    "imageUrl": "https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+    "progress": 0,
+    "category": "Programming",
+    "level": "Beginner",
+    "price": 99.99,
+    "isOnline": true,
+    "seats": 8,
+    "mentor": {
+      "name": "Sophia Lee",
+      "bio": "Backend Engineer passionate about scalable systems and APIs.",
+      "image": "https://randomuser.me/api/portraits/women/68.jpg"
+    }
+  }
+
+
+
   ],
 
   
@@ -316,6 +404,165 @@
           "completed": false
         }
       ]
-    }
+    },
+    
+   {
+    "courseId": 5,
+    "materials": [
+      {
+        "id": 1,
+        "title": "React Basics - JSX & Components",
+        "type": "video",
+        "duration": 35,
+        "completed": false
+      },
+      {
+        "id": 2,
+        "title": "React State & Props Guide",
+        "type": "document",
+        "pages": 15,
+        "completed": false
+      },
+      {
+        "id": 3,
+        "title": "React Hooks in Action",
+        "type": "video",
+        "duration": 45,
+        "completed": false
+      },
+      {
+        "id": 4,
+        "title": "React Project Assignment",
+        "type": "assignment",
+        "completed": false
+      },
+      {
+        "id": 5,
+        "title": "React Quiz - Core Concepts",
+        "type": "quiz",
+        "questions": 18,
+        "completed": false
+      }
+    ]
+  },
+
+
+  {
+    "courseId": 6,
+    "materials": [
+      {
+        "id": 1,
+        "title": "Introduction to Quantum Theory",
+        "type": "video",
+        "duration": 40,
+        "completed": false
+      },
+      {
+        "id": 2,
+        "title": "Relativity Explained",
+        "type": "document",
+        "pages": 18,
+        "completed": false
+      },
+      {
+        "id": 3,
+        "title": "Physics Problem Set 1",
+        "type": "assignment",
+        "completed": false
+      },
+      {
+        "id": 4,
+        "title": "Modern Physics Quiz",
+        "type": "quiz",
+        "questions": 20,
+        "completed": false
+      },
+      {
+        "id": 5,
+        "title": "Final Physics Exam",
+        "type": "quiz",
+        "questions": 25,
+        "completed": false
+      }
+    ]
+  },
+
+
+
+   {
+    "courseId": 7,
+    "materials": [
+      {
+        "id": 1,
+        "title": "SEO Basics",
+        "type": "document",
+        "pages": 14,
+        "completed": false
+      },
+      {
+        "id": 2,
+        "title": "Social Media Marketing Strategies",
+        "type": "video",
+        "duration": 32,
+        "completed": false
+      },
+      {
+        "id": 3,
+        "title": "Marketing Campaign Assignment",
+        "type": "assignment",
+        "completed": false
+      },
+      {
+        "id": 4,
+        "title": "Digital Marketing Quiz",
+        "type": "quiz",
+        "questions": 15,
+        "completed": false
+      }
+    ]
+  },
+
+  {
+    "courseId": 8,
+    "materials": [
+      {
+        "id": 1,
+        "title": "Node.js Setup & First Server",
+        "type": "video",
+        "duration": 25,
+        "completed": false
+      },
+      {
+        "id": 2,
+        "title": "Express.js Routing",
+        "type": "document",
+        "pages": 12,
+        "completed": false
+      },
+      {
+        "id": 3,
+        "title": "MongoDB Basics",
+        "type": "video",
+        "duration": 30,
+        "completed": false
+      },
+      {
+        "id": 4,
+        "title": "Build REST API Assignment",
+        "type": "assignment",
+        "completed": false
+      },
+      {
+        "id": 5,
+        "title": "Node.js Quiz - Fundamentals",
+        "type": "quiz",
+        "questions": 14,
+        "completed": false
+      }
+    ]
+  }
+
+
+
   ]
 }

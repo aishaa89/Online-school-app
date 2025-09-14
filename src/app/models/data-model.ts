@@ -9,6 +9,15 @@ export interface Course {
   category: string;
   level: 'Beginner' | 'Intermediate' | 'Advanced';
   price: number;
+  seats: number;
+  isOnline?: boolean;
+  mentor?: Mentor;
+}
+
+export interface Mentor {
+  name: string;
+  bio: string;
+  image: string;
 }
 
 export interface CourseMaterial {

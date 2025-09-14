@@ -76,4 +76,29 @@ export class CoursesService extends BaseService {
   deleteCourse(id: number): Observable<any> {
     return this.delete<any>(`/courses/${id}`);
   }
+
+
+
+  reserveSeat(courseId: number, userEmail: string): boolean {
+  let courses = JSON.parse(localStorage.getItem('courses') || '[]');
+  let course = courses.find((c: any) => c.id === courseId);
+  console.log(courses);
+  
+  if (course && course.seats > 0) {
+    course.seats--;
+     console.log(course.seats);
+
+    localStorage.setItem('courses', JSON.stringify(courses));
+    let notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
+    notifications.push({
+      message: `${userEmail} booked a seat in ${course.name}`,
+      date: new Date()
+    });
+    localStorage.setItem('notifications', JSON.stringify(notifications));
+
+    return true;
+  }
+  return false;
+}
+
 }
