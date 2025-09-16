@@ -16,7 +16,7 @@ export class CoursesComponent implements OnInit {
  filteredCourses: any[] = [];
   selectedMode: string = 'all';
    user = this._AuthServiceService.getDecodedToken();
-
+   isreserve:boolean=false;
 
   constructor(
     private coursesService: CoursesService,
@@ -90,23 +90,22 @@ filterCourses() {
 
 
  reserve(course: Course): void {
-  // const user = this._AuthServiceService.getDecodedToken();
   if (!this.user) return;
-
+ this.isreserve=true;
   const success = this.coursesService.reserveSeat(course.id, this.user.email);
 
   if (success) {
     alert(`Seat reserved for ${course.name}`);
     this.loadCourses(); 
   } else {
-    alert('No seats available');
+    alert('Course is full. You have been added to the waiting list.');
   }
 }
 
 
 
 
-  cancelSeat(courseId: number) {
+cancelSeat(courseId: number) {
   // const user = this._AuthServiceService.getDecodedToken();
 
   if (this.coursesService.cancelSeat(courseId, this.user.email)) {
@@ -119,4 +118,9 @@ isReserved(courseId: number): boolean {
 
   return this.coursesService.isReserved(courseId, this.user.email);
 }
+
+
+isInWaitingList(course: any): boolean {
+  
+return course.waitingList?.includes(this.user.email) || false;}
 }

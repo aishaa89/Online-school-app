@@ -82,15 +82,13 @@ export class CoursesService extends BaseService {
   reserveSeat(courseId: number, userEmail: string): boolean {
   let courses = JSON.parse(localStorage.getItem('courses') || '[]');
   let course = courses.find((c: any) => c.id === courseId);
-  console.log(courses);
-  
+ 
+ if (!course.waitingList) {
+    course.waitingList = [];
+  }
   if (course && course.seats > 0) {
     course.seats--;
-     console.log(course.seats);
-
     localStorage.setItem('courses', JSON.stringify(courses));
-
-
     let reservations = JSON.parse(localStorage.getItem('reservations') || '[]');
     reservations.push({ courseId, userEmail });
     localStorage.setItem('reservations', JSON.stringify(reservations));
@@ -104,7 +102,18 @@ export class CoursesService extends BaseService {
     localStorage.setItem('notifications', JSON.stringify(notifications));
 
     return true;
-  }
+  }else {
+    if (!course.waitingList.includes(userEmail)) {
+      course.waitingList.push(userEmail);
+      localStorage.setItem('courses', JSON.stringify(courses));
+
+      let notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
+      notifications.push({
+        message: `${userEmail} added to waiting list for ${course.name}`,
+        date: new Date()
+      });
+      localStorage.setItem('notifications', JSON.stringify(notifications));
+    }}
   return false;
 }
 
@@ -115,7 +124,28 @@ cancelSeat(courseId: number, userEmail: string): boolean {
   let courses = JSON.parse(localStorage.getItem('courses') || '[]');
   let course = courses.find((c: any) => c.id === courseId);
 
+   if (!course.waitingList) {
+    course.waitingList = [];
+  }
+
   if (course) {
+
+   if (course.waitingList.length > 0) {
+
+    const nextUser = course.waitingList.shift(); 
+    localStorage.setItem('courses', JSON.stringify(courses));
+    let reservations = JSON.parse(localStorage.getItem('reservations') || '[]');
+    reservations = reservations.filter((r: any) => !(r.courseId === courseId && r.userEmail === userEmail));
+    reservations.push({ courseId, nextUser });
+    localStorage.setItem('reservations', JSON.stringify(reservations));
+    let notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
+    notifications.push({
+      message: `${userEmail} canceled seat in ${course.name}. Seat given to ${nextUser}`,
+      date: new Date()
+    });
+    localStorage.setItem('notifications', JSON.stringify(notifications));
+
+  } else {
     course.seats++; 
 
     localStorage.setItem('courses', JSON.stringify(courses));
@@ -133,7 +163,7 @@ cancelSeat(courseId: number, userEmail: string): boolean {
     localStorage.setItem('notifications', JSON.stringify(notifications));
 
     return true;
-  }
+  }}
   return false;
 }
 

@@ -46,8 +46,11 @@
             <span class="price">${{course.price}}</span>
 
               <p *ngIf="course.isOnline"><span class="text-danger fw-bold">Seats left:</span> {{course.seats}}</p>
-
-       
+               
+              <p *ngIf="course.isOnline">
+               <span class="text-info fw-bold">Waiting list:</span> 
+             {{course.waitingList?.length || 0}}
+               </p>
           </div>
 
           <div class="course-actions">
@@ -55,12 +58,15 @@
               View Details
             </button>
             <button *ngIf="!course.isOnline" class="btn-buy" (click)="buyCourse(course)">Buy Now</button>
-                <button *ngIf="course.isOnline && !isReserved(course.id)" class="btn-buy" [disabled]="course.seats === 0" (click)="reserve(course)">
-                 {{ course.seats === 0 ? 'Full' : 'Reserve Seat' }}
+                <button *ngIf="course.isOnline && !isReserved(course.id)"   [disabled]="isInWaitingList(course)" class="btn-buy"  (click)="reserve(course)">
+                     {{ course.seats > 0 ? 'Reserve Seat' : (isInWaitingList(course) ? 'In Waiting List' : 'Join Waiting List') }}
                </button>
-               <button *ngIf="isReserved(course.id)" class="btn-buy"  (click)="cancelSeat(course.id)">
-                   Cancel Reservation
+
+               <button *ngIf="course.isOnline && isReserved(course.id) && !isInWaitingList(course) " class="btn-buy"  (click)="cancelSeat(course.id)">
+                 Cancel Reservation
+                   
               </button>
+
           </div>
         </div>
       </div>
