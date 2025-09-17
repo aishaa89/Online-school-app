@@ -3,16 +3,18 @@ import { CommonModule } from '@angular/common';
 
 import { AdminDashboardRoutingModule } from './admin-dashboard-routing.module';
 import { CoursesComponent } from './courses/courses.component';
-import { NotificationsComponent } from './notifications/notifications.component';
+import { NotificationComponent } from './notifications/notifications.component';
 import { SubscribersComponent } from './subscribers/subscribers.component';
 import { RouterModule } from '@angular/router';
+import { AdminSidebarComponent } from './admin-sidebar/admin-sidebar.component';
 
 
 @NgModule({
   declarations: [
     CoursesComponent,
-             NotificationsComponent,
-             SubscribersComponent
+             NotificationComponent,
+             SubscribersComponent,
+             AdminSidebarComponent
   ],
   imports: [
     CommonModule,

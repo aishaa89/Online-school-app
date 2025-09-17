@@ -153,3 +153,25 @@ $accent-color: #4f46e5;
     display: block;
   }
 }
+
+.notification-link {
+  position: relative;
+
+  .notif-badge {
+    background-color: red;
+    color: white;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    margin-left: 6px;
+    font-weight: bold;
+  }
+
+  .collapsed-badge {
+    position: absolute;
+    top: 8px;
+    right: 14px;
+    font-size: 10px;
+    padding: 2px 5px;
+  }
+}

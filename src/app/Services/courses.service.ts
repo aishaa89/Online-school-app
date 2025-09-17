@@ -97,7 +97,8 @@ export class CoursesService extends BaseService {
     let notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
     notifications.push({
       message: `${userEmail} booked a seat in ${course.name}`,
-      date: new Date()
+      timestamp: new Date(),
+      read: false
     });
     localStorage.setItem('notifications', JSON.stringify(notifications));
 
@@ -110,7 +111,7 @@ export class CoursesService extends BaseService {
       let notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
       notifications.push({
         message: `${userEmail} added to waiting list for ${course.name}`,
-        date: new Date()
+        timestamp: new Date()
       });
       localStorage.setItem('notifications', JSON.stringify(notifications));
     }}
@@ -141,7 +142,8 @@ cancelSeat(courseId: number, userEmail: string): boolean {
     let notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
     notifications.push({
       message: `${userEmail} canceled seat in ${course.name}. Seat given to ${nextUser}`,
-      date: new Date()
+      timestamp: new Date(),
+      read: false
     });
     localStorage.setItem('notifications', JSON.stringify(notifications));
 
@@ -158,7 +160,7 @@ cancelSeat(courseId: number, userEmail: string): boolean {
     let notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
     notifications.push({
       message: `${userEmail} canceled a seat in ${course.name}`,
-      date: new Date()
+      timestamp: new Date()
     });
     localStorage.setItem('notifications', JSON.stringify(notifications));
   }
