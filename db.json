@@ -68,7 +68,7 @@
     "level": "Advanced",
     "price": 150.00,
     "isOnline": true,
-    "seats": 3,
+    "seats": 1,
     "mentor": {
       "name": "John Carter",
       "bio": "Fullstack Developer specializing in React and Node.js with 7 years of experience.",

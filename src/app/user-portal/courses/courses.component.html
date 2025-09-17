@@ -17,8 +17,18 @@
   <!-- Course List View -->
   <div *ngIf="!isLoading && !errorMessage" class="courses-list">
     <h2>Available Courses</h2>
+     <mat-form-field appearance="fill">
+  <mat-label>Select Course Type</mat-label>
+  <mat-select [(value)]="selectedMode" (selectionChange)="filterCourses()">
+    <mat-option value="all">All</mat-option>
+    <mat-option value="online">Online</mat-option>
+    <mat-option value="offline">Offline</mat-option>
+  </mat-select>
+</mat-form-field>
+
+
     <div class="courses-grid">
-      <div *ngFor="let course of courses" class="course-card" (click)="viewCourseDetails(course)">
+      <div *ngFor="let course of filteredCourses" class="course-card" (click)="viewCourseDetails(course)">
         <div class="course-image">
           <img [src]="course.imageUrl" [alt]="course.name">
           <span class="course-level {{course.level.toLowerCase()}}">{{course.level}}</span>
@@ -35,18 +45,28 @@
             <span class="instructor"><i class="fas fa-user"></i> {{course.instructor}}</span>
             <span class="price">${{course.price}}</span>
 
-              <p *ngIf="course.isOnline">Seats left: {{course.seats}}</p>
-
-           <button *ngIf="course.isOnline" class="btn-buy" [disabled]="course.seats === 0" (click)="reserve(course)">
-                 {{ course.seats === 0 ? 'Full' : 'Reserve Seat' }}
-               </button>
+              <p *ngIf="course.isOnline"><span class="text-danger fw-bold">Seats left:</span> {{course.seats}}</p>
+               
+              <p *ngIf="course.isOnline">
+               <span class="text-info fw-bold">Waiting list:</span> 
+             {{course.waitingList?.length || 0}}
+               </p>
           </div>
 
           <div class="course-actions">
             <button class="btn-view-course" (click)="viewCourseDetails(course)">
               View Details
             </button>
-            <button class="btn-buy" (click)="buyCourse(course)">Buy Now</button>
+            <button *ngIf="!course.isOnline" class="btn-buy" (click)="buyCourse(course)">Buy Now</button>
+                <button *ngIf="course.isOnline && !isReserved(course.id)"   [disabled]="isInWaitingList(course)" class="btn-buy"  (click)="reserve(course)">
+                     {{ course.seats > 0 ? 'Reserve Seat' : (isInWaitingList(course) ? 'In Waiting List' : 'Join Waiting List') }}
+               </button>
+
+               <button *ngIf="course.isOnline && isReserved(course.id) && !isInWaitingList(course) " class="btn-buy"  (click)="cancelSeat(course.id)">
+                 Cancel Reservation
+                   
+              </button>
+
           </div>
         </div>
       </div>

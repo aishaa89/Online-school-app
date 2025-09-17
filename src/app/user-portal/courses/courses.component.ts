@@ -13,6 +13,10 @@ export class CoursesComponent implements OnInit {
   courses: Course[] = [];
   isLoading = true;
   errorMessage: string = '';
+ filteredCourses: any[] = [];
+  selectedMode: string = 'all';
+ user = this._AuthServiceService.getDecodedToken();
+   isreserve:boolean=false;
 
   constructor(
     private coursesService: CoursesService,
@@ -24,7 +28,7 @@ export class CoursesComponent implements OnInit {
     this.loadCourses();
   }
 
-  loadCourses(): void {
+loadCourses(): void {
     this.isLoading = true;
     this.errorMessage = '';
     
@@ -32,13 +36,13 @@ export class CoursesComponent implements OnInit {
       next: (courses) => {
         this.courses = courses;
         this.isLoading = false;
-
+       this.filteredCourses = courses;
          if (!localStorage.getItem('courses')) {
         localStorage.setItem('courses', JSON.stringify(courses));
           }
 
         this.courses=JSON.parse(localStorage.getItem('courses') || '[]');
-
+        this.filterCourses();
       },
       error: (error) => {
         console.error('Error loading courses:', error);
@@ -71,21 +75,52 @@ buyCourse(course:Course): void {
  }
 
 
- reserve(course: Course): void {
-  const user = this._AuthServiceService.getDecodedToken();
-  if (!user) return;
+ 
+filterCourses() {
+ if (this.selectedMode === 'online') {
+      this.filteredCourses = this.courses.filter(c => c.isOnline === true);
+      
 
-  const success = this.coursesService.reserveSeat(course.id, user.email);
+    } else if (this.selectedMode === 'offline') {
+      this.filteredCourses = this.courses.filter(c => c.isOnline === false);
+    }else {
+    this.filteredCourses = [...this.courses];
+  }
+  }
+
+
+ reserve(course: Course): void {
+  if (!this.user) return;
+ this.isreserve=true;
+  const success = this.coursesService.reserveSeat(course.id, this.user.email);
 
   if (success) {
     alert(`Seat reserved for ${course.name}`);
     this.loadCourses(); 
   } else {
-    alert('No seats available');
+    alert('Course is full. You have been added to the waiting list.');
   }
 }
 
 
 
 
+cancelSeat(courseId: number) {
+  // const user = this._AuthServiceService.getDecodedToken();
+
+  if (this.coursesService.cancelSeat(courseId, this.user.email)) {
+    this.loadCourses(); 
+  }
+}
+
+
+isReserved(courseId: number): boolean {
+
+  return this.coursesService.isReserved(courseId, this.user.email);
+}
+
+
+isInWaitingList(course: any): boolean {
+  
+return course.waitingList?.includes(this.user.email) || false;}
 }
