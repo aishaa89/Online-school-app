@@ -1,3 +1,21 @@
-<app-header></app-header>
-<router-outlet></router-outlet>
-<app-footer></app-footer>
+<mat-sidenav-container class="user-portal-container">
+
+  <!-- MAIN CONTENT -->
+  <mat-sidenav-content>
+    <app-header></app-header>
+    <router-outlet></router-outlet>
+    <app-footer></app-footer>
+  </mat-sidenav-content>
+
+  <!-- NOTIFICATION DRAWER -->
+  <mat-sidenav
+    #notificationDrawer
+    mode="over"
+    position="end"
+    [opened]="drawerOpened"
+    (closedStart)="onDrawerClosed()"
+  >
+    <app-notification></app-notification>
+  </mat-sidenav>
+
+</mat-sidenav-container>

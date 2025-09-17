@@ -1,0 +1,14 @@
+<h3 class="notif-header">Notifications</h3>
+
+<div *ngIf="notifications.length > 0; else emptyState" class="notif-list">
+  <div *ngFor="let n of notifications" class="notif-item" [ngClass]="n.status">
+    <p>{{ n.message }}</p>
+    <small>Status: {{ n.status }}</small>
+  </div>
+</div>
+
+<ng-template #emptyState>
+  <p class="empty">No notifications yet</p>
+</ng-template>
+
+<button mat-button (click)="closeDrawer()">Close</button>

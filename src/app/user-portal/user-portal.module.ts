@@ -26,6 +26,8 @@ import { CourseDetailsComponent } from './course-details/course-details.componen
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { NotificationComponent } from './notification/notification.component';
 
 @NgModule({
   declarations: [
@@ -38,7 +40,8 @@ import { MatInputModule } from '@angular/material/input';
     CoursesComponent,
     TruncatePipe,
     CourseDetailsComponent,
-    PaymentComponent
+    PaymentComponent,
+    NotificationComponent
   ],
   imports: [
     CommonModule,
@@ -58,6 +61,7 @@ import { MatInputModule } from '@angular/material/input';
     MatFormFieldModule,
     MatSelectModule,
     MatInputModule,
+    MatSidenavModule
   ]
 })
 export class UserPortalModule { }
