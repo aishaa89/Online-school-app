@@ -6,6 +6,7 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 import { JwtModule } from '@auth0/angular-jwt';
 import { HttpClientModule } from '@angular/common/http';
 import { PackageDetailsComponent } from './package-details/package-details.component';
+import { AdminSidebarComponent } from './admin-dashboard/admin-sidebar/admin-sidebar.component';
 
 export function tokenGetter() {
   return localStorage.getItem('jwt_token');
@@ -16,7 +17,8 @@ export function tokenGetter() {
 @NgModule({
   declarations: [
     AppComponent,
-    PackageDetailsComponent
+    PackageDetailsComponent,
+    AdminSidebarComponent
   ],
   imports: [
     BrowserModule,

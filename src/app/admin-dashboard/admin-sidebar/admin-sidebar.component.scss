@@ -1,0 +1,155 @@
+
+$sidebar-bg: #1f1f2e;
+$sidebar-hover: #2d2d44;
+$sidebar-active: #3e3e5e;
+$sidebar-text: #ffffffcc;
+$sidebar-icon: #aaaacc;
+$accent-color: #4f46e5;
+
+.sidebar {
+  width: 240px;
+  height: 100vh;
+  background-color: $sidebar-bg;
+  color: $sidebar-text;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.4);
+  transition: width 0.3s ease;
+
+  &.collapsed {
+    width: 80px;
+
+    .logo {
+      justify-content: center;
+      span {
+        display: none;
+      }
+    }
+
+    .nav-links li {
+      justify-content: center;
+
+      span {
+        display: none;
+      }
+    }
+
+    .collapse-toggle {
+      justify-content: center;
+    }
+  }
+
+  .collapse-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 10px;
+    cursor: pointer;
+    color: $sidebar-icon;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: white;
+    }
+
+    i {
+      font-size: 18px;
+    }
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    background-color: darken($sidebar-bg, 5%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+    i {
+      font-size: 22px;
+    }
+  }
+
+  .nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border-left: 4px solid transparent;
+      font-size: 15px;
+
+      i {
+        font-size: 18px;
+        color: $sidebar-icon;
+      }
+
+      &:hover {
+        background-color: $sidebar-hover;
+        border-left: 4px solid $accent-color;
+        color: white;
+
+        i {
+          color: white;
+        }
+      }
+
+      &.active {
+        background-color: $sidebar-active;
+        border-left: 4px solid $accent-color;
+        color: white;
+
+        i {
+          color: white;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+
+    &.open {
+      transform: translateX(0);
+    }
+
+    &.collapsed {
+      width: 240px;
+    }
+  }
+}
+
+.menu-toggle {
+  display: none;
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 26px;
+  z-index: 1100;
+  cursor: pointer;
+  transition: color 0.3s;
+
+  &:hover {
+    color: $accent-color;
+  }
+
+  @media (max-width: 768px) {
+    display: block;
+  }
+}
