@@ -15,7 +15,7 @@ export class CoursesComponent implements OnInit {
   errorMessage: string = '';
  filteredCourses: any[] = [];
   selectedMode: string = 'all';
-   user = this._AuthServiceService.getDecodedToken();
+ user = this._AuthServiceService.getDecodedToken();
    isreserve:boolean=false;
 
   constructor(

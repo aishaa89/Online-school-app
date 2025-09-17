@@ -129,14 +129,14 @@ cancelSeat(courseId: number, userEmail: string): boolean {
   }
 
   if (course) {
+    let reservations = JSON.parse(localStorage.getItem('reservations') || '[]');
 
    if (course.waitingList.length > 0) {
 
     const nextUser = course.waitingList.shift(); 
     localStorage.setItem('courses', JSON.stringify(courses));
-    let reservations = JSON.parse(localStorage.getItem('reservations') || '[]');
     reservations = reservations.filter((r: any) => !(r.courseId === courseId && r.userEmail === userEmail));
-    reservations.push({ courseId, nextUser });
+    reservations.push({ courseId, userEmail: nextUser });
     localStorage.setItem('reservations', JSON.stringify(reservations));
     let notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
     notifications.push({
@@ -161,9 +161,11 @@ cancelSeat(courseId: number, userEmail: string): boolean {
       date: new Date()
     });
     localStorage.setItem('notifications', JSON.stringify(notifications));
-
+  }
     return true;
-  }}
+  
+
+}
   return false;
 }
 
