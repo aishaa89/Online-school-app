@@ -1,0 +1,30 @@
+<button class="menu-toggle" (click)="toggleSidebarMobile()">
+  <i class="fas fa-bars"></i>
+</button>
+
+<nav class="sidebar" [ngClass]="{ 'open': isSidebarOpenMobile, 'collapsed': isCollapsed }">
+  
+  <div class="collapse-toggle" (click)="toggleCollapse()">
+    <i class="fas" [ngClass]="isCollapsed ? 'fa-chevron-right' : 'fa-chevron-left'"></i>
+  </div>
+
+  <div class="logo">
+    <span *ngIf="!isCollapsed">Admin Panel</span>
+    <i class="fas fa-user-shield" *ngIf="isCollapsed"></i>
+  </div>
+
+  <ul class="nav-links">
+    <li routerLink="/admin/courses" routerLinkActive="active">
+      <i class="fas fa-book"></i>
+      <span *ngIf="!isCollapsed">Courses</span>
+    </li>
+    <li routerLink="/admin/notifications" routerLinkActive="active">
+      <i class="fas fa-bell"></i>
+      <span *ngIf="!isCollapsed">Notifications</span>
+    </li>
+    <li routerLink="/admin/subscribers" routerLinkActive="active">
+      <i class="fas fa-users"></i>
+      <span *ngIf="!isCollapsed">Subscribers</span>
+    </li>
+  </ul>
+</nav>
