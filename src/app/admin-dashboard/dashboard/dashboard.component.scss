@@ -1,0 +1,16 @@
+.admin-layout {
+  display: flex;
+  height: 100vh; // full height
+}
+
+.sidebar {
+  width: 240px;            // expanded width
+  flex-shrink: 0;           // don’t shrink
+  transition: width 0.3s;   // animate if you collapse
+}
+
+.content {
+  flex: 1;                  // take remaining space
+  overflow: auto;           // allow scrolling
+  padding: 1rem;            // spacing
+}

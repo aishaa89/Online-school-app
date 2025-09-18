@@ -1,0 +1,59 @@
+.subscribers-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+
+  th, td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  th {
+    background: #f0f2f5;
+    font-weight: 600;
+  }
+
+  tr:hover {
+    background: #fafafa;
+  }
+}
+
+// Responsive (stack columns on small screens)
+@media (max-width: 768px) {
+  .subscribers-table,
+  .subscribers-table thead,
+  .subscribers-table tbody,
+  .subscribers-table th,
+  .subscribers-table td,
+  .subscribers-table tr {
+    display: block;
+    width: 100%;
+  }
+
+  .subscribers-table thead {
+    display: none;
+  }
+
+  .subscribers-table tr {
+    margin-bottom: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 0.5rem;
+  }
+
+  .subscribers-table td {
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+
+    &:before {
+      content: attr(data-label);
+      font-weight: bold;
+      flex-basis: 40%;
+    }
+  }
+}

@@ -23,7 +23,7 @@ const routes: Routes = [
       { path: 'payment', component: PaymentComponent }
     ]
   }
-];
+]; 
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],

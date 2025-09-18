@@ -16,7 +16,7 @@ const routes: Routes = [
   {
     path: 'admin',
     loadChildren: () => import('./admin-dashboard/admin-dashboard.module').then(m => m.AdminDashboardModule),
-    canActivate: [adminGuard]
+    // canActivate: [adminGuard]
   },
 ];
 

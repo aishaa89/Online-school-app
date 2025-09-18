@@ -1,1 +1,26 @@
-<p>subscribers works!</p>
+<table class="subscribers-table" *ngIf="subscribers.length > 0; else empty">
+  <thead>
+    <tr>
+      <th>Email</th>
+      <th>Course</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let s of subscribers">
+      <td data-label="Email">{{ s.userEmail }}</td>
+      <td data-label="Course">{{ s.courseName }}</td>
+      <td data-label="Status">{{ s.status }}</td>
+      <td data-label="Actions">
+        <button mat-raised-button color="primary" (click)="updateStatus(s, 'accepted')">Accept</button>
+        <button mat-raised-button color="warn" (click)="updateStatus(s, 'declined')">Reject</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- 👇 Add this -->
+<ng-template #empty>
+  <p style="padding: 1rem; text-align: center;">No subscribers yet</p>
+</ng-template>
