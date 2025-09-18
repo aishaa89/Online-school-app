@@ -3,11 +3,17 @@ import { RouterModule, Routes } from '@angular/router';
 import { CoursesComponent } from './courses/courses.component';
 import { NotificationComponent } from './notifications/notifications.component';
 import { SubscribersComponent } from './subscribers/subscribers.component';
+import { DashboardComponent } from './dashboard/dashboard.component';
 
 const routes: Routes = [
-  { path: 'courses', component: CoursesComponent },
-  { path: 'notifications', component: NotificationComponent},
-  { path: 'subscribers', component: SubscribersComponent },
+  {
+    path: '', component: DashboardComponent,
+    children: [
+      { path: 'courses', component: CoursesComponent },
+      { path: 'notifications', component: NotificationComponent },
+      { path: 'subscribers', component: SubscribersComponent },
+    ]
+  }
 ];
 
 @NgModule({

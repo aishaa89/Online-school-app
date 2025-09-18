@@ -8,13 +8,21 @@ import { Notification } from '../../models/notification';
   styleUrl: './notification.component.scss'
 })
 export class NotificationComponent {
-  notifications: Notification[] = [];
+notifications: Notification[] = [];
 
   constructor(private notificationService: NotificationService) {
-    this.notifications = this.notificationService.getAllNotifications();
+    this.loadUserNotifications();
+
     this.notificationService.notificationsStream().subscribe(() => {
-      this.notifications = this.notificationService.getAllNotifications();
+      this.notifications = [...this.notificationService.getAllNotifications()];
     });
+  }
+
+  loadUserNotifications() {
+    // ✅ filter only notifications sent to users
+    this.notifications = this.notificationService
+      .getAllNotifications()
+      .filter(n => n.recipient === 'user');
   }
 
   closeDrawer() {

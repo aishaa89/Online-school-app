@@ -1,9 +1,10 @@
 export interface Notification {
     id: string;
-    type: 'course_registration' | 'course_purchase';
+    type: 'course_registration' | 'course_purchase' | 'admin_response';
     message: string;
     status: 'pending' | 'accepted' | 'declined';
     userId: string;
     courseId: string;
     createdAt: Date;
+    recipient: 'admin' | 'user'; 
 }

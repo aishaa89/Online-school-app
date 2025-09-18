@@ -7,14 +7,16 @@ import { NotificationComponent } from './notifications/notifications.component';
 import { SubscribersComponent } from './subscribers/subscribers.component';
 import { RouterModule } from '@angular/router';
 import { AdminSidebarComponent } from './admin-sidebar/admin-sidebar.component';
+import { DashboardComponent } from './dashboard/dashboard.component';
 
 
 @NgModule({
   declarations: [
     CoursesComponent,
-             NotificationComponent,
-             SubscribersComponent,
-             AdminSidebarComponent
+    NotificationComponent,
+    SubscribersComponent,
+    AdminSidebarComponent,
+    DashboardComponent
   ],
   imports: [
     CommonModule,

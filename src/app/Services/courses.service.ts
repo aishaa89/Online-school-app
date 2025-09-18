@@ -9,6 +9,7 @@ import { environment } from '../../environments/environment';
 })
 export class CoursesService extends BaseService {
   protected override apiUrl = `${environment.apiBaseUrl}`;
+  notificationService: any;
 
   getCourses(): Observable<Course[]> {
     return this.get<Course[]>(`/courses`).pipe(
@@ -94,13 +95,13 @@ export class CoursesService extends BaseService {
     localStorage.setItem('reservations', JSON.stringify(reservations));
 
 
-    let notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
-    notifications.push({
+    this.notificationService.addNotification({
+      type: 'course_registration',
       message: `${userEmail} booked a seat in ${course.name}`,
-      timestamp: new Date(),
-      read: false
+      status: 'pending',
+      userId: userEmail,
+      courseId: courseId.toString()
     });
-    localStorage.setItem('notifications', JSON.stringify(notifications));
 
     return true;
   }else {
@@ -171,11 +172,24 @@ cancelSeat(courseId: number, userEmail: string): boolean {
   return false;
 }
 
-
-
-
 isReserved(courseId: number, userEmail: string): boolean {
   let reservations = JSON.parse(localStorage.getItem('reservations') || '[]');
   return reservations.some((r: any) => r.courseId === courseId && r.userEmail === userEmail);
 }
+
+getSubscribers(): { userEmail: string; courseId: number; courseName: string; status: 'pending' | 'accepted' | 'declined' }[] {
+  let reservations = JSON.parse(localStorage.getItem('reservations') || '[]');
+  let courses = JSON.parse(localStorage.getItem('courses') || '[]');
+
+  return reservations.map((r: any) => {
+    const course = courses.find((c: any) => c.id === r.courseId);
+    return {
+      userEmail: r.userEmail,
+      courseId: r.courseId,
+      courseName: course ? course.name : 'Unknown Course',
+      status: r.status || 'pending'
+    };
+  });
 }
+}
+
