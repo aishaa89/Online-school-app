@@ -7,7 +7,7 @@ import { Notification } from '../../models/notification';
   templateUrl: './notification.component.html',
   styleUrl: './notification.component.scss'
 })
-export class NotificationComponent {
+export class UserNotificationComponent {
 notifications: Notification[] = [];
 
   constructor(private notificationService: NotificationService) {

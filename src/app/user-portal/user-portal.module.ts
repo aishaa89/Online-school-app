@@ -27,7 +27,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
 import { MatSidenavModule } from '@angular/material/sidenav';
-import { NotificationComponent } from './notification/notification.component';
+import { UserNotificationComponent } from './notification/notification.component';
 
 @NgModule({
   declarations: [
@@ -41,7 +41,7 @@ import { NotificationComponent } from './notification/notification.component';
     TruncatePipe,
     CourseDetailsComponent,
     PaymentComponent,
-    NotificationComponent
+    UserNotificationComponent
   ],
   imports: [
     CommonModule,
