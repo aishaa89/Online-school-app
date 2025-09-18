@@ -15,7 +15,11 @@ export function tokenGetter() {
 
 @NgModule({
   declarations: [
+<<<<<<< Updated upstream
     AppComponent
+=======
+    AppComponent,
+>>>>>>> Stashed changes
   ],
   imports: [
     BrowserModule,
