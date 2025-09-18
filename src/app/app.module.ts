@@ -16,8 +16,7 @@ export function tokenGetter() {
 
 @NgModule({
   declarations: [
-    AppComponent,
-    NotificationComponent
+    AppComponent
   ],
   imports: [
     BrowserModule,
