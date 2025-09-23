@@ -4,6 +4,9 @@ import { Notification } from '../models/notification';
 
 @Injectable({ providedIn: 'root' })
 export class NotificationService {
+  markAsRead(id: any) {
+    throw new Error('Method not implemented.');
+  }
   private notifSubject = new Subject<void>();
   private drawerState = new BehaviorSubject<boolean>(false);
 

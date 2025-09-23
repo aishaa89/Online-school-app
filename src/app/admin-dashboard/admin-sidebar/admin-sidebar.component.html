@@ -19,19 +19,6 @@
       <span *ngIf="!isCollapsed">Courses</span>
     </li>
 
-    <li routerLink="/Admin/notifications" routerLinkActive="active" class="notification-link">
-      <i class="fas fa-bell"></i>
-
-    <span *ngIf="!isCollapsed">
-      Notifications
-    <span class="notif-badge" *ngIf="notificationCount > 0">{{ notificationCount }}</span>
-  </span>
-
-  <span *ngIf="isCollapsed && notificationCount > 0" class="notif-badge collapsed-badge">
-    {{ notificationCount }}
-  </span>
-</li>
-
     <li routerLink="/admin/subscribers" routerLinkActive="active">
       <i class="fas fa-users"></i>
       <span *ngIf="!isCollapsed">Subscribers</span>

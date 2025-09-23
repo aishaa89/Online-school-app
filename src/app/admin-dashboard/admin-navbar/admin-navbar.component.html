@@ -1,0 +1,27 @@
+<nav class="admin-navbar">
+  <div class="logo">
+<a routerLink="/user/home" class="navbar-brand">
+        <img
+          src="../../../assets/images/imgi_1_FES-logo-500.png"
+          alt="Logo"
+          height="60"
+        />
+      </a>
+  </div>
+
+  <div class="nav-actions">
+    <div class="notification-wrapper" (click)="toggleNotifications()">
+      <i class="fas fa-bell"></i>
+      <span class="badge" *ngIf="unreadCount > 0">{{ unreadCount }}</span>
+    </div>
+
+    <div class="notification-dropdown" *ngIf="showNotifications">
+      <div *ngFor="let notification of notifications" 
+           [class.unread]="!notification.read"
+           (click)="markAsRead(notification)">
+        <p>{{ notification.message }}</p>
+        <small>{{ notification.time | date:'short' }}</small>
+      </div>
+    </div>
+  </div>
+</nav>
