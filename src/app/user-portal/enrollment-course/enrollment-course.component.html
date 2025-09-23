@@ -1,0 +1,64 @@
+<div class="container p-5 mt-3" *ngIf="course">
+  <mat-card class="course-details-card p-3 d-flex flex-row justify-content-around">
+    <div class="w-50">
+      <img mat-card-image class="w-100" [src]="course?.imageUrl" alt="Course Image" />
+    </div>
+    <div class="pt-lg-5 ms-3">
+    <mat-card-title class="fw-bold text-danger">{{ course.name }}</mat-card-title>
+    <mat-card-subtitle>
+      Instructor: {{ course.instructor }} | Level: {{ course.level }}
+    </mat-card-subtitle>
+
+    <mat-card-content>
+      <p>Start Date: {{ "1-10-2025" | date }}</p>
+      <p>number of hours:  {{ course.hours  }}</p>
+
+    </mat-card-content>
+    </div>
+  </mat-card>
+
+  <!-- Tabs للـ Course Content -->
+  <mat-tab-group>
+    <mat-tab label="Overview">
+      <div class="tab-content">
+        <p>{{ course.description || 'No description available.' }}</p>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Videos">
+      <div class="tab-content">
+        <p *ngIf="!course.videos">No videos uploaded yet.</p>
+        <ul *ngIf="course.videos">
+          <li *ngFor="let video of course.videos">
+             {{ video }}
+          </li>
+        </ul>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Materials">
+      <div class="tab-content">
+        <p *ngIf="!course.materials">No materials available.</p>
+        <ul *ngIf="course.materials">
+          <li *ngFor="let material of course.materials">
+             {{ material }}
+          </li>
+        </ul>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Assignments">
+      <div class="tab-content">
+        <p>No assignments yet.</p>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Discussions">
+      <div class="tab-content">
+        <p>Community discussions will appear here.</p>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>
+
+

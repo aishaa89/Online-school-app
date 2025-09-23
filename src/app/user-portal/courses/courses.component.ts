@@ -17,7 +17,7 @@ export class CoursesComponent implements OnInit {
   selectedMode: string = 'all';
  user = this._AuthServiceService.getDecodedToken();
    isreserve:boolean=false;
-
+  reservations: any[] = [];
   constructor(
     private coursesService: CoursesService,
     private router: Router,
@@ -26,6 +26,12 @@ export class CoursesComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadCourses();
+    this.coursesService.reservations$.subscribe(res => {
+    this.reservations = res; 
+  });
+    console.log( this.reservations  );
+    
+  
   }
 
 loadCourses(): void {
@@ -50,6 +56,8 @@ loadCourses(): void {
         this.isLoading = false;
       }
     });
+
+   
   }
 
   viewCourseDetails(course: Course): void {
@@ -90,8 +98,8 @@ filterCourses() {
 
 
  reserve(course: Course): void {
-  if (!this.user) return;
- this.isreserve=true;
+   if (!this.user) return;
+   this.isreserve=true;
   const success = this.coursesService.reserveSeat(course.id, this.user.email);
 
   if (success) {
@@ -123,4 +131,17 @@ isReserved(courseId: number): boolean {
 isInWaitingList(course: any): boolean {
   
 return course.waitingList?.includes(this.user.email) || false;}
+
+
+
+
+getReservationStatus(courseId: number): string | null {
+  let res = this.reservations.find(
+    (r: any) => r.courseId == courseId && r.userEmail === this.user.email );
+  return res ? res.status : null; 
 }
+
+
+}
+
+

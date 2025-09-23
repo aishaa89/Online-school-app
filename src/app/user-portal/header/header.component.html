@@ -33,7 +33,37 @@
           <span class="badge" *ngIf="unreadCount > 0">{{ unreadCount }}</span>
         </button>
 
-        <button mat-stroked-button class="login-btn">Login/Signup</button>
+
+
+           <!-- login user -->
+
+        <button *ngIf="!isLoggedIn" mat-stroked-button class="login-btn" (click)="goToLogin()">Login/Signup</button>
+
+         <!-- If user login -->
+       <button *ngIf="isLoggedIn" mat-icon-button [matMenuTriggerFor]="profileMenu" class="profile-btn"
+        aria-label="Profile">
+       <mat-icon>account_circle</mat-icon>
+       </button>
+ 
+
+           <!-- Profile dropdown -->
+
+     <mat-menu #profileMenu="matMenu">
+      <button mat-menu-item (click)="goToCourses()">
+      <mat-icon>menu_book</mat-icon>
+      <span>Courses</span>
+      </button>
+      <button mat-menu-item (click)="goToReservedCourses()">
+      <mat-icon>bookmark</mat-icon>
+      <span>My Reserved Courses</span>
+      </button>
+    <mat-divider></mat-divider>
+    <button mat-menu-item (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span>Logout</span>
+       </button>
+       </mat-menu>
+
 
         <mat-menu #languageMenu="matMenu" class="language-menu">
           <button mat-menu-item>English</button>
@@ -72,8 +102,35 @@
       <button mat-icon-button class="search-btn" aria-label="Search">
         <mat-icon>search</mat-icon>
       </button>
+        
+      <!-- If user not Login -->
+      <button *ngIf="!isLoggedIn" class="login-btn" (click)="goToLogin()" >
+        Login/Signup
+      </button>
+     
+      <!-- If user login -->
+       <button *ngIf="isLoggedIn" mat-icon-button [matMenuTriggerFor]="profileMenu" class="profile-btn"
+       aria-label="Profile">
+     <mat-icon>account_circle</mat-icon>
+     </button>
+ 
+    <!-- Profile dropdown -->
 
-      <button mat-stroked-button class="login-btn">Login/Signup</button>
+     <mat-menu #profileMenu="matMenu">
+      <button mat-menu-item (click)="goToCourses()">
+      <mat-icon>menu_book</mat-icon>
+      <span>My Courses</span>
+      </button>
+      <button mat-menu-item (click)="goToReservedCourses()">
+      <mat-icon>bookmark</mat-icon>
+      <span>Reserved Courses</span>
+      </button>
+    <mat-divider></mat-divider>
+    <button mat-menu-item (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span>Logout</span>
+    </button>
+  </mat-menu>
 
       <mat-menu #languageMenuMobile="matMenu" class="language-menu">
         <button mat-menu-item>English</button>

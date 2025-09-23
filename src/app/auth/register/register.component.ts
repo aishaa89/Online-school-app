@@ -38,7 +38,7 @@ export class RegisterComponent {
     submitRegister(){
     if(this.Registerform.valid){
       console.log(this.Registerform.value);
-    if(this._AuthService.SignUp(this.Registerform,"user")){
+    if(this._AuthService.SignUp(this.Registerform,"admin")){
     this.router.navigate(['auth/login']);
        
     } else{
