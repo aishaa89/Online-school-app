@@ -32,7 +32,22 @@ export class SubscribersComponent {
         : r
     );
     localStorage.setItem('reservations', JSON.stringify(reservations));
+      
 
+      // ✅ Update course seats
+  let courses = JSON.parse(localStorage.getItem('courses') || '[]');
+  let course = courses.find((c: any) => Number(c.id) === Number(subscriber.courseId));
+
+  if (course) {
+    if (status === 'accepted') {
+      if (course.seats > 0) {
+        course.seats--; 
+      }
+    } 
+
+    localStorage.setItem('courses', JSON.stringify(courses));
+  }
+    
     // Add notification for the user
     this.notificationService.addNotification({
       type: 'course_registration',

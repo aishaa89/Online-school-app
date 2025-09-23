@@ -1,0 +1,48 @@
+<div class="container-fluid">
+  <h2 class="mb-4">My Reservations</h2>
+
+  <mat-card *ngFor="let res of reservations" class="mb-3 d-flex justify-content-between align-items-center">
+    <mat-card-header>
+      <div mat-card-avatar class="course-avatar w-25">
+        <img [src]="res.courseImg" alt="{{ res.courseName }}" class="w-50" />
+      </div>
+      <mat-card-title class="mb-2">{{ res.courseName }}</mat-card-title>
+      <mat-card-subtitle>Mentor: {{ res.mentor }} | Level: {{ res.level }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <p>
+        Status:
+        <span [ngClass]="{
+          'pending': res.status === 'pending',
+          'accepted': res.status === 'accepted',
+          'rejected': res.status === 'rejected'
+        }">
+          {{ res.status | titlecase }}
+        </span>
+      </p>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <!-- Pending -->
+      <button class="me-3" *ngIf="res.status === 'pending'" mat-raised-button color="warn" disabled>
+        Pending Approval
+      </button>
+
+      <!-- Start Course -->
+      <button class="me-3" *ngIf="res.status === 'accepted'" mat-raised-button color="primary" (click)="startCourse(res.courseId)">
+        Start Course
+      </button>
+
+         <button class="me-3" *ngIf="res.status === 'declined'" mat-raised-button color="danger" disabled>
+           Rejected
+      </button>
+
+      <!-- Cancel -->
+      <button mat-stroked-button color="accent" (click)="cancelReservation(res.courseId)">
+        Cancel
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>
+

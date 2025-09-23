@@ -45,7 +45,7 @@
             <span class="instructor"><i class="fas fa-user"></i> {{course.instructor}}</span>
             <span class="price">${{course.price}}</span>
 
-              <p *ngIf="course.isOnline"><span class="text-danger fw-bold">Seats left:</span> {{course.seats}}</p>
+              <p *ngIf="course.isOnline"><span class="text-danger fw-bold">Number Of Seats : </span> {{course.seats}}</p>
                
               <p *ngIf="course.isOnline">
                <span class="text-info fw-bold">Waiting list:</span> 
@@ -58,14 +58,26 @@
               View Details
             </button>
             <button *ngIf="!course.isOnline" class="btn-buy" (click)="buyCourse(course)">Buy Now</button>
-                <button *ngIf="course.isOnline && !isReserved(course.id)"   [disabled]="isInWaitingList(course)" class="btn-buy"  (click)="reserve(course)">
+                <button *ngIf="course.isOnline && !isReserved(course.id)&&  getReservationStatus(course.id) === null" 
+                  [disabled]="isInWaitingList(course)" class="btn-buy"  (click)="reserve(course)">
                      {{ course.seats > 0 ? 'Reserve Seat' : (isInWaitingList(course) ? 'In Waiting List' : 'Join Waiting List') }}
                </button>
 
-               <button *ngIf="course.isOnline && isReserved(course.id) && !isInWaitingList(course) " class="btn-buy"  (click)="cancelSeat(course.id)">
-                 Cancel Reservation
-                   
+               <button *ngIf="course.isOnline  && !isInWaitingList(course) && getReservationStatus(course.id) === 'accepted' " class="btn-buy"  (click)="cancelSeat(course.id)">
+                    Cancel Reservation 
               </button>
+
+              
+               <button *ngIf="course.isOnline && isReserved(course.id) && !isInWaitingList(course) && getReservationStatus(course.id) === 'pending' " class="btn-buy">
+                    Pending Approval 
+              </button>
+
+                <button *ngIf="course.isOnline && getReservationStatus(course.id) === 'declined'"
+                      class="btn-buy"
+                 (click)="reserve(course)">
+                Reserve Again
+               </button>
+          
 
           </div>
         </div>
