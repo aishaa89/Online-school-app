@@ -28,7 +28,7 @@ export class CoursesService extends BaseService {
       courseDetails: this.get<any[]>(`/courseDetails`)
     }).pipe(
       map(({ courses, courseDetails }) => {
-        const course = courses.find(c => c.id === id);
+        const course = courses.find(c =>Number(c.id) === id);
         if (!course) {
           throw new Error(`Course with id ${id} not found`);
         }
