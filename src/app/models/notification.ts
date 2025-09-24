@@ -5,6 +5,6 @@ export interface Notification {
     status: 'pending' | 'accepted' | 'declined';
     userId: string;
     courseId: string;
-    createdAt: Date;
+    createdAt: string | Date;
     recipient: 'admin' | 'user'; 
 }
