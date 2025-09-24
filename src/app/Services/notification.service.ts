@@ -34,17 +34,18 @@ export class NotificationService {
   }
 
   addNotification(n: Omit<Notification, 'id' | 'createdAt'>) {
-    const newNotif: Notification = {
-      ...n,
-      id: Date.now().toString(),
-      createdAt: new Date()
-    };
+  const newNotif: Notification = {
+    ...n,
+    id: Date.now().toString(),
+    createdAt: new Date().toISOString()  // ✅ save as string
+  };
 
-    this.notifications.push(newNotif);
-    this.saveToStorage(this.notifications);
+  const notifs = this.readFromStorage();
+  notifs.push(newNotif);
+  this.saveToStorage(notifs);
 
-    this.notifSubject.next(); // 🔔 triggers update in component
-  }
+  this.notifSubject.next();
+}
 
   updateNotificationStatus(id: string, status: 'pending' | 'accepted' | 'declined') {
     const idx = this.notifications.findIndex(n => n.id === id);

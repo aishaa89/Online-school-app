@@ -10,19 +10,24 @@ import { Notification } from '../../models/notification';
 export class UserNotificationComponent {
 notifications: Notification[] = [];
 
+  // ⚡ Example: logged-in user email (you can adapt to your auth system)
+  currentUserEmail = localStorage.getItem('userEmail') || '';
+
   constructor(private notificationService: NotificationService) {
-    this.loadUserNotifications();
+    this.loadNotifications();
 
     this.notificationService.notificationsStream().subscribe(() => {
-      this.notifications = [...this.notificationService.getAllNotifications()];
+      this.loadNotifications();
     });
   }
 
-  loadUserNotifications() {
-    // ✅ filter only notifications sent to users
+  private loadNotifications() {
     this.notifications = this.notificationService
       .getAllNotifications()
-      .filter(n => n.recipient === 'user');
+      // ✅ filter by logged-in user
+      .filter(n => n.userId === this.currentUserEmail && n.recipient === 'user')
+      // ✅ sort latest first
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
   }
 
   closeDrawer() {
