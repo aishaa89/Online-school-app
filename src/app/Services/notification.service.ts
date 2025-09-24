@@ -1,31 +1,36 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Subject } from 'rxjs';
+import { BehaviorSubject } from 'rxjs';
 import { Notification } from '../models/notification';
 
 @Injectable({ providedIn: 'root' })
 export class NotificationService {
-  markAsRead(id: any) {
+    markAsRead(id: any) {
     throw new Error('Method not implemented.');
   }
-  private notifSubject = new Subject<void>();
+  private storageKey = 'notifications';
+  private notifications: Notification[] = [];
+  private notifSubject = new BehaviorSubject<Notification[]>([]);
   private drawerState = new BehaviorSubject<boolean>(false);
 
-  private storageKey = 'notifications';
-  private notifications: Notification[] = []; // ✅ keep in-memory
-
   constructor() {
-    // ✅ load existing notifications on service start
     this.notifications = this.readFromStorage();
+    this.notifSubject.next(this.notifications);
   }
 
   private readFromStorage(): Notification[] {
-    return JSON.parse(localStorage.getItem(this.storageKey) || '[]');
+    const raw = JSON.parse(localStorage.getItem(this.storageKey) || '[]');
+    return raw.map((n: any) => ({
+      ...n,
+      createdAt: new Date(n.createdAt), // ensure Date object
+    }));
   }
 
-  private saveToStorage(notifs: Notification[]) {
-    localStorage.setItem(this.storageKey, JSON.stringify(notifs));
+  private saveToStorage() {
+    localStorage.setItem(this.storageKey, JSON.stringify(this.notifications));
+    this.notifSubject.next(this.notifications);
   }
 
+  // 🔔 stream to subscribe in components
   notificationsStream() {
     return this.notifSubject.asObservable();
   }
@@ -37,25 +42,20 @@ export class NotificationService {
   }
 
   addNotification(n: Omit<Notification, 'id' | 'createdAt'>) {
-  const newNotif: Notification = {
-    ...n,
-    id: Date.now().toString(),
-    createdAt: new Date().toISOString()  // ✅ save as string
-  };
-
-  const notifs = this.readFromStorage();
-  notifs.push(newNotif);
-  this.saveToStorage(notifs);
-
-  this.notifSubject.next();
-}
+    const newNotif: Notification = {
+      ...n,
+      id: Date.now().toString(),
+      createdAt: new Date(),
+    };
+    this.notifications.push(newNotif);
+    this.saveToStorage();
+  }
 
   updateNotificationStatus(id: string, status: 'pending' | 'accepted' | 'declined') {
     const idx = this.notifications.findIndex(n => n.id === id);
     if (idx > -1) {
       this.notifications[idx].status = status;
-      this.saveToStorage(this.notifications);
-      this.notifSubject.next();
+      this.saveToStorage();
     }
   }
 
@@ -63,4 +63,3 @@ export class NotificationService {
     this.drawerState.next(open);
   }
 }
-

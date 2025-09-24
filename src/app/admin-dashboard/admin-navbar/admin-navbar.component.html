@@ -18,7 +18,8 @@
     <div class="notification-dropdown" *ngIf="showNotifications">
       <div *ngFor="let notification of notifications" 
            [class.unread]="!notification.read"
-           (click)="markAsRead(notification)">
+           (click)="markAsRead(notification)"
+           >
         <p>{{ notification.message }}</p>
         <small>{{ notification.time | date:'short' }}</small>
       </div>

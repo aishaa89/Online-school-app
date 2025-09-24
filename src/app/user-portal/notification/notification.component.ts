@@ -14,14 +14,16 @@ notifications: Notification[] = [];
   currentUserEmail = localStorage.getItem('userEmail') || '';
 
   constructor(private notificationService: NotificationService) {
-    this.loadNotifications();
+  this.notificationService.notificationsStream().subscribe((notifs) => {
+    this.notifications = notifs
+      .filter(n => n.recipient === 'user')
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+  });
+}
 
-    this.notificationService.notificationsStream().subscribe(() => {
-      this.loadNotifications();
-    });
-  }
 
   private loadNotifications() {
+    debugger;
     this.notifications = this.notificationService
       .getAllNotifications()
       // ✅ filter by logged-in user
